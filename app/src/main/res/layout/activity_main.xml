@@ -72,6 +72,55 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="Live layers from the Pi"
+            android:textStyle="bold"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="River temperatures, Seattle Fire 911 and more, imported into OsmAnd as tracks/live/*.gpx (My Places → Tracks → live)."
+            android:textSize="12sp"
+            android:paddingBottom="4dp" />
+
+        <EditText
+            android:id="@+id/edLiveServer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textUri"
+            android:hint="http://10.0.0.90:5481" />
+
+        <Switch
+            android:id="@+id/swLiveAuto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="8dp"
+            android:text="Auto-sync every 15 min" />
+
+        <Button
+            android:id="@+id/btnLiveSync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sync live layers now" />
+
+        <TextView
+            android:id="@+id/txtLiveStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:text="" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:background="#33888888" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="Settings"
             android:textStyle="bold"
             android:paddingBottom="4dp" />

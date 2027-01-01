@@ -98,6 +98,17 @@ To instead show **every active gauge near you automatically**, swap the
 - The AIDL classes come from the `net.osmand:android-aidl-lib` AAR (see
   `app/build.gradle`), so no `.aidl` files are vendored here.
 
+## Live layers from the home server
+
+The **Live layers from the Pi** section pulls GPX layers generated on Martin's Pi
+(`~/Projects/Server/livemap`: river temperatures with coloured river lines, Seattle Fire 911,
+WSDOT alerts) from `http://10.0.0.90:5481` and imports them into OsmAnd as
+`tracks/live/<layer>.gpx` with AIDL `importGpx(uri, "live/…", "", show = true)`. OsmAnd re-reads
+a visible track on such an import, so the layers update in place. Only layers whose `sha1` in
+`index.json` changed are downloaded (`LiveLayers.kt`; WorkManager every 15 min when enabled;
+long-press "Sync" forces a full re-import). OsmAnd asks once to allow PugetFlow "Edit tracks".
+Cleartext HTTP is allowed only for the two server IPs (`res/xml/network_security_config.xml`).
+
 ### Possible next steps
 
 - A **button inside OsmAnd** (rather than the notification) is possible via the

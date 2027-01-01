@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Live-layer GPX downloads handed to OsmAnd via content:// URIs (LiveLayers.kt). -->
+    <cache-path name="live" path="live/" />
+</paths>

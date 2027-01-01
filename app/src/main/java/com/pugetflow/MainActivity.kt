@@ -45,7 +45,42 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnNearMe).setOnClickListener { riversNearMe() }
 
         setupSettingsControls()
+        setupLiveLayers()
         checkOsmAnd()
+    }
+
+    private fun setupLiveLayers() {
+        val ed = findViewById<android.widget.EditText>(R.id.edLiveServer)
+        val sw = findViewById<CompoundButton>(R.id.swLiveAuto)
+        val txt = findViewById<TextView>(R.id.txtLiveStatus)
+        ed.setText(LiveLayers.server(this))
+        sw.isChecked = LiveLayers.autoSync(this)
+        txt.text = LiveLayers.lastStatus(this)
+        fun saveServer() {
+            val url = ed.text.toString().trim()
+            if (url.startsWith("http")) LiveLayers.setServer(this, url)
+        }
+        sw.setOnCheckedChangeListener { _, on ->
+            saveServer()
+            LiveLayers.setAutoSync(this, on)
+        }
+        findViewById<Button>(R.id.btnLiveSync).setOnClickListener {
+            saveServer()
+            txt.text = "syncing…"
+            Thread {
+                val msg = try {
+                    LiveLayers.sync(applicationContext)
+                } catch (e: Exception) {
+                    "failed: ${e.javaClass.simpleName}: ${e.message}"
+                }
+                runOnUiThread { txt.text = msg }
+            }.start()
+        }
+        findViewById<Button>(R.id.btnLiveSync).setOnLongClickListener {
+            LiveLayers.forceNext(this)
+            Toast.makeText(this, "Next sync re-imports every layer", Toast.LENGTH_SHORT).show()
+            true
+        }
     }
 
     private fun setupSettingsControls() {
