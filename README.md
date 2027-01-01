@@ -98,7 +98,9 @@ To instead show **every active gauge near you automatically**, swap the
 - The AIDL classes come from the `net.osmand:android-aidl-lib` AAR (see
   `app/build.gradle`), so no `.aidl` files are vendored here.
 
-## Live layers from the home server
+The layer sync into OsmAnd lives in **Live Layers** (`~/Projects/livelayers`, marbris/livelayers) since 2027-01-01.
+
+## Live layers from the home server (superseded by Live Layers)
 
 The **Live layers from the Pi** section pulls GPX layers generated on Martin's Pi
 (`~/Projects/Server/livemap`: river temperatures with coloured river lines, Seattle Fire 911,
